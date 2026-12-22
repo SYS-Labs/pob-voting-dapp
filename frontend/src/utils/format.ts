@@ -11,7 +11,8 @@ export function formatContractAddress(address: string): string {
 
 export function formatDate(timestamp?: number): string {
   if (!timestamp) return 'TBA';
-  return new Date(timestamp * 1000).toLocaleString();
+  // Show the zone (e.g. "UTC", "GMT+4") so deadlines are unambiguous.
+  return new Date(timestamp * 1000).toLocaleString(undefined, { timeZoneName: 'short' });
 }
 
 export function normalizeAddress(value: unknown): string | null {
