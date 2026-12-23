@@ -37,9 +37,18 @@ describe('formatDate', () => {
   });
 
   it('formats a valid timestamp', () => {
-    const timestamp = 1704067200; // 2024-01-01 00:00:00 UTC
+    const timestamp = 1718452800; // 2024-06-15 12:00:00 UTC (same calendar year in every timezone)
     const result = formatDate(timestamp);
     expect(result).toContain('2024');
+  });
+
+  it('includes the timezone name so deadlines are unambiguous', () => {
+    const timestamp = 1718452800;
+    const zone = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' })
+      .formatToParts(new Date(timestamp * 1000))
+      .find((part) => part.type === 'timeZoneName')?.value;
+    expect(zone).toBeTruthy();
+    expect(formatDate(timestamp)).toContain(zone as string);
   });
 });
 
